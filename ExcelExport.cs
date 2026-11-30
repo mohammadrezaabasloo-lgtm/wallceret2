@@ -1,0 +1,3 @@
+using ClosedXML.Excel;
+namespace PMPaydar;
+public static class ExcelExport { public static void Export(string path){using var w=new XLWorkbook();var s=w.Worksheets.Add("سوابق سرویس");string[] h={"ردیف","دستگاه","فعالیت","تاریخ شمسی","تکنسین","شرح عملیات"};for(int i=0;i<h.Length;i++){s.Cell(1,i+1).Value=h[i];s.Cell(1,i+1).Style.Font.Bold=true;s.Cell(1,i+1).Style.Fill.BackgroundColor=XLColor.FromHtml("#D6A84F");}int n=2;foreach(var x in Database.Records()){s.Cell(n,1).Value=n-1;s.Cell(n,2).Value=x.DeviceName;s.Cell(n,3).Value=x.Activity;s.Cell(n,4).Value=x.Date;s.Cell(n,5).Value=x.Technician;s.Cell(n,6).Value=x.Description;n++;}s.RightToLeft=true;s.Columns().AdjustToContents();w.SaveAs(path);} }

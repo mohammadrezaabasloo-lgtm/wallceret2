@@ -1,0 +1,23 @@
+راهنمای ساخت فایل EXE نرم‌افزار PM پایدار
+
+ساخت با GitHub Actions:
+1. فایل ZIP را استخراج کنید.
+2. تمام محتویات پوشه PM-Paydar-Source را با حفظ ساختار در ریشه مخزن GitHub خود بارگذاری کنید.
+3. پوشه مخفی .github و زیرپوشه workflows نیز باید بارگذاری شود.
+4. تغییرات را Commit کنید.
+5. وارد تب Actions شوید و گردش‌کار Build PM Paydar EXE را اجرا کنید.
+6. پس از موفقیت اجرا، همان Workflow را باز کنید.
+7. در بخش Artifacts فایل PM-Paydar-Windows-EXE را دانلود و از حالت فشرده خارج کنید.
+8. فایل PM-Paydar.exe در خروجی قرار دارد.
+
+ساخت دستی در ویندوز:
+.NET 10 SDK را نصب کنید. در پوشه حاوی PM-Paydar.csproj ترمینال باز کرده و اجرا کنید:
+dotnet restore
+dotnet publish PM-Paydar.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+
+مشخصات:
+- برنامه دسکتاپ WPF و مخصوص Windows 10/11 نسخه 64 بیتی است.
+- اطلاعات محلی در %LOCALAPPDATA%\PaydarPM\pm-paydar.db ذخیره می‌شود.
+- برای پشتیبان‌گیری، برنامه را ببندید و از فایل پایگاه داده کپی بگیرید.
+- تاریخ پیش‌فرض و تاریخ خروجی Excel شمسی است؛ تاریخ دستی واردشده عیناً صادر می‌شود. قالب پیشنهادی YYYY/MM/DD است.
+- این بسته نسخه پایه اولیه است؛ قبل از استفاده عملیاتی، همه قابلیت‌ها و صحت گزارش‌ها را آزمایش کنید.

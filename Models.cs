@@ -1,0 +1,3 @@
+namespace PMPaydar;
+public sealed class Device { public long Id {get;set;} public string Name {get;set;}=""; public string Code {get;set;}=""; public string Location {get;set;}=""; }
+public sealed class MaintenanceRecord { public long Id {get;set;} public string DeviceName {get;set;}=""; public string Activity {get;set;}=""; public string Date {get;set;}=""; public string Technician {get;set;}=""; public string Description {get;set;}=""; }

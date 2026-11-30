@@ -1,0 +1,11 @@
+using System.Windows;using Microsoft.Win32;
+namespace PMPaydar;
+public partial class MainWindow : Window {
+ public MainWindow(){InitializeComponent();Database.Init();RecordDate.Text=PersianDate.Today();RefreshAll();}
+ void RefreshAll(){DeviceGrid.ItemsSource=Database.Devices();RecordDevice.ItemsSource=Database.Devices();RecordGrid.ItemsSource=Database.Records();Summary.Text=$"تعداد دستگاه‌ها: {Database.Devices().Count} | تعداد سوابق: {Database.Records().Count} | امروز: {PersianDate.Today()}";}
+ void AddDevice_Click(object s,RoutedEventArgs e){if(string.IsNullOrWhiteSpace(DeviceName.Text)){MessageBox.Show("نام دستگاه را وارد کنید.");return;}Database.AddDevice(new(){Name=DeviceName.Text.Trim(),Code=DeviceCode.Text.Trim(),Location=DeviceLocation.Text.Trim()});DeviceName.Clear();DeviceCode.Clear();DeviceLocation.Clear();RefreshAll();}
+ void DeleteDevice_Click(object s,RoutedEventArgs e){if(DeviceGrid.SelectedItem is Device d){if(MessageBox.Show("دستگاه انتخاب‌شده حذف شود؟","تأیید",MessageBoxButton.YesNo)==MessageBoxResult.Yes){Database.DeleteDevice(d.Id);RefreshAll();}}}
+ void SaveRecord_Click(object s,RoutedEventArgs e){if(RecordDevice.SelectedItem is not Device d||string.IsNullOrWhiteSpace(Activity.Text)){MessageBox.Show("دستگاه و فعالیت را مشخص کنید.");return;}Database.AddRecord(new(){DeviceName=d.Name,Activity=Activity.Text.Trim(),Date=string.IsNullOrWhiteSpace(RecordDate.Text)?PersianDate.Today():RecordDate.Text.Trim(),Technician=Technician.Text.Trim(),Description=Description.Text.Trim()});Activity.Clear();Technician.Clear();Description.Clear();RefreshAll();MessageBox.Show("سوابق ذخیره شد.");}
+ void Refresh_Click(object s,RoutedEventArgs e)=>RefreshAll();
+ void Export_Click(object s,RoutedEventArgs e){var d=new SaveFileDialog{Filter="Excel (*.xlsx)|*.xlsx",FileName=$"PM-{PersianDate.Today().Replace('/','-')}.xlsx"};if(d.ShowDialog()==true){try{ExcelExport.Export(d.FileName);MessageBox.Show("خروجی Excel ایجاد شد.");}catch(Exception ex){MessageBox.Show(ex.Message,"خطا");}}}
+}
